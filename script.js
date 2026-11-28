@@ -1,101 +1,110 @@
-// Theme (system-pref + toggle)
-const root = document.documentElement;
-const themeToggle = document.getElementById('dark-mode-toggle');
-const storedTheme = localStorage.getItem('theme');
-const systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-root.dataset.theme = storedTheme || (systemDark ? 'dark' : 'light');
-themeToggle.textContent = root.dataset.theme === 'dark' ? '☀️' : '🌙';
-themeToggle.addEventListener('click', () => {
-  const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
-  root.dataset.theme = next;
-  localStorage.setItem('theme', next);
-  themeToggle.textContent = next === 'dark' ? '☀️' : '🌙';
-});
+var root = document.documentElement;
 
-// Smooth scroll + focus
-document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-  anchor.addEventListener('click', e => {
-    const id = anchor.getAttribute('href');
-    const target = document.querySelector(id);
-    if (!target) return;
-    e.preventDefault();
-    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    target.setAttribute('tabindex', '-1');
-    target.focus({ preventScroll: true });
-  });
-});
+// ===== light or dark mode: follows the system until the visitor chooses =====
+var themeButton = document.getElementById("theme-button");
 
-// Reveal on scroll
-const io = new IntersectionObserver(entries => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add('is-visible');
-      io.unobserve(entry.target);
-    }
-  });
-}, { threshold: 0.18 });
-document.querySelectorAll('.reveal').forEach(el => io.observe(el));
-
-// Dynamic year
-document.getElementById('year').textContent = new Date().getFullYear();
-
-// Projects data & rendering
-const projects = [
-  {
-    title: "MR-CoPe: Automated Mendelian Randomisation Engine",
-    desc: "A comprehensive toolkit for automated MR to streamline causal inference in genetic epidemiology.",
-    tags: ["ml","genetics","infra"],
-    repo: "https://github.com/guillermocomesanacimadevila/MR-CoPe",
-    docs: "https://github.com/guillermocomesanacimadevila/MR-CoPe#readme"
-  },
-  {
-    title: "PA-Predict: Diagnose Pernicious Anaemia",
-    desc: "Robust ML pipeline to support diagnosis from clinical and laboratory data.",
-    tags: ["ml"],
-    repo: "https://github.com/guillermocomesanacimadevila/PA-Predict",
-    docs: "https://github.com/guillermocomesanacimadevila/PA-Predict#readme"
-  },
-  {
-    title: "ENIGMA-Pipeline: sMRI → Working Memory",
-    desc: "Predicting working memory outcomes from structural MRI in schizophrenia research. (Internal project)",
-    tags: ["ml"],
-    repo: "#",
-    docs: "#"
-  },
-  {
-    title: "CELLFLOW: Live-cell Microscopy",
-    desc: "Self-supervised reps + U-Net for apoptosis/mitosis from spatiotemporal live-cell microscopy.",
-    tags: ["ml","infra"],
-    repo: "https://github.com/guillermocomesanacimadevila/CELLFLOW",
-    docs: "https://github.com/guillermocomesanacimadevila/CELLFLOW#readme"
+function currentTheme() {
+  if (root.dataset.theme) {
+    return root.dataset.theme;
   }
-];
-
-const grid = document.getElementById('projects-grid');
-const tpl = document.getElementById('project-card-template');
-
-function renderProjects(filter = 'all') {
-  grid.innerHTML = '';
-  projects
-    .filter(p => filter === 'all' || p.tags.includes(filter))
-    .forEach(p => {
-      const node = tpl.content.cloneNode(true);
-      node.querySelector('.project-title').textContent = p.title;
-      node.querySelector('.project-desc').textContent = p.desc;
-      const [repoBtn, docsBtn] = node.querySelectorAll('.project-actions a');
-      repoBtn.href = p.repo;
-      repoBtn.textContent = p.repo === '#' ? 'Private' : 'Repo';
-      docsBtn.href = p.docs;
-      grid.appendChild(node);
-    });
+  if (window.matchMedia("(prefers-color-scheme: dark)").matches) {
+    return "dark";
+  }
+  return "light";
 }
-renderProjects();
 
-// Filters
-document.querySelectorAll('.chip').forEach(chip => {
-  chip.addEventListener('click', () => {
-    document.querySelectorAll('.chip').forEach(c => c.classList.remove('is-active'));
-    chip.classList.add('is-active');
-    renderProjects(chip.dataset.filter);
-  });
+function paintThemeIcon() {
+  var icon = themeButton.querySelector("i");
+  if (currentTheme() === "dark") {
+    icon.className = "ri-sun-line";
+  } else {
+    icon.className = "ri-moon-line";
+  }
+}
+
+// the dark palette lives under data-theme="dark", so set it when the system is dark
+if (!root.dataset.theme && currentTheme() === "dark") {
+  root.dataset.theme = "dark";
+}
+paintThemeIcon();
+
+themeButton.addEventListener("click", function () {
+  var next = "dark";
+  if (currentTheme() === "dark") {
+    next = "light";
+  }
+  root.dataset.theme = next;
+  try {
+    localStorage.setItem("theme", next);
+  } catch (e) {}
+  paintThemeIcon();
 });
+
+// ===== header shadow and scroll-up button =====
+var header = document.getElementById("header");
+var scrollUp = document.getElementById("scroll-up");
+
+function onScroll() {
+  if (window.scrollY >= 80) {
+    header.classList.add("scroll-header");
+  } else {
+    header.classList.remove("scroll-header");
+  }
+  if (window.scrollY >= 560) {
+    scrollUp.classList.add("show-scroll");
+  } else {
+    scrollUp.classList.remove("show-scroll");
+  }
+}
+
+// ===== highlight the nav link of the section in view =====
+var sections = document.querySelectorAll("section[id]");
+
+function markActiveLink() {
+  var y = window.scrollY + 120;
+  for (var i = 0; i < sections.length; i++) {
+    var section = sections[i];
+    var link = document.querySelector('.nav-link[href="#' + section.id + '"]');
+    if (!link) {
+      continue;
+    }
+    if (y >= section.offsetTop && y < section.offsetTop + section.offsetHeight) {
+      link.classList.add("active");
+    } else {
+      link.classList.remove("active");
+    }
+  }
+}
+
+window.addEventListener("scroll", function () {
+  onScroll();
+  markActiveLink();
+});
+onScroll();
+
+// ===== footer year =====
+document.getElementById("year").textContent = new Date().getFullYear();
+
+// ===== sections fade in as they scroll into view =====
+root.classList.add("js");
+var blocks = document.querySelectorAll(".section > .container, .section > .grid");
+for (var b = 0; b < blocks.length; b++) {
+  blocks[b].classList.add("reveal");
+}
+if ("IntersectionObserver" in window) {
+  var observer = new IntersectionObserver(function (entries) {
+    for (var e = 0; e < entries.length; e++) {
+      if (entries[e].isIntersecting) {
+        entries[e].target.classList.add("shown");
+        observer.unobserve(entries[e].target);
+      }
+    }
+  }, { threshold: 0.1 });
+  for (var k = 0; k < blocks.length; k++) {
+    observer.observe(blocks[k]);
+  }
+} else {
+  for (var m = 0; m < blocks.length; m++) {
+    blocks[m].classList.add("shown");
+  }
+}

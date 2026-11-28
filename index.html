@@ -1,136 +1,525 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
+<html lang="en-GB">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Guillermo Comesaña Cimadevila</title>
+  <meta name="description" content="Data scientist and bioinformatics engineer. Doctoral researcher at the UK Dementia Research Institute, Cardiff University, and data scientist at MeOmics. Multi-omics, machine learning and data pipelines for drug target discovery.">
+  <meta name="author" content="Guillermo Comesaña Cimadevila">
 
-  <title>Guillermo Comesaña | Data Science & Biostatistics</title>
-  <meta name="description" content="PhD student in Data Science & Biostatistics at Cardiff University. Machine learning × human genetics × disease." />
-  <meta name="author" content="Guillermo Comesaña" />
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Guillermo Comesaña Cimadevila">
+  <meta property="og:description" content="Multi-omics, machine learning and data pipelines for drug target discovery in neurodegenerative and psychiatric disease.">
+  <meta property="og:url" content="https://guillermocomesanacimadevila.github.io/">
+  <meta property="og:image" content="https://guillermocomesanacimadevila.github.io/assets/award.jpg">
+  <meta name="twitter:card" content="summary_large_image">
 
-  <!-- Favicons -->
-  <link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
-  <link rel="icon" href="icons/favicon.png" sizes="32x32">
-  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-
-  <!-- Social preview -->
-  <meta property="og:type" content="website" />
-  <meta property="og:title" content="Guillermo Comesaña | Data Science & Biostatistics" />
-  <meta property="og:description" content="PhD student at Cardiff University. Machine learning × human genetics × disease." />
-  <meta property="og:url" content="https://guillermocomesana.github.io/" />
-  <meta property="og:image" content="images/og-card.png" />
-  <meta name="twitter:card" content="summary_large_image" />
-
-  <link rel="stylesheet" href="style.css" />
-  <noscript><style>.reveal,.fade-in{opacity:1;transform:none}</style></noscript>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script>
+    try {
+      var saved = localStorage.getItem("theme");
+      if (saved) { document.documentElement.dataset.theme = saved; }
+    } catch (e) {}
+  </script>
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
 
-  <header class="site-header" role="banner">
-    <nav class="navbar" aria-label="Primary">
-      <a class="logo" href="/" aria-label="Home">Guillermo Comesaña</a>
-      <button id="dark-mode-toggle" class="icon-btn" aria-label="Toggle dark mode" title="Toggle dark mode">🌙</button>
-      <ul class="nav-links">
-        <li><a href="#about" tabindex="1">About</a></li>
-        <li><a href="#projects" tabindex="2">Projects</a></li>
-        <li><a href="#contact" tabindex="3">Contact</a></li>
-      </ul>
+  <!-- HEADER -->
+  <header class="header" id="header">
+    <nav class="nav container">
+      <a href="#home" class="nav-logo">Guillermo Comesaña Cimadevila</a>
+
+      <div class="nav-menu">
+        <ul class="nav-list">
+          <li><a href="#home" class="nav-link active"><i class="ri-home-5-line"></i><span>Home</span></a></li>
+          <li><a href="#about" class="nav-link"><i class="ri-user-3-line"></i><span>About</span></a></li>
+          <li><a href="#experience" class="nav-link"><i class="ri-briefcase-4-line"></i><span>Experience</span></a></li>
+          <li><a href="#projects" class="nav-link"><i class="ri-git-branch-line"></i><span>Projects</span></a></li>
+          <li><a href="#publications" class="nav-link"><i class="ri-article-line"></i><span>Publications</span></a></li>
+          <li><a href="#contact" class="nav-link"><i class="ri-mail-line"></i><span>Contact</span></a></li>
+        </ul>
+      </div>
+
+      <button class="theme-button" id="theme-button" aria-label="Switch light or dark mode">
+        <i class="ri-moon-line"></i>
+      </button>
     </nav>
   </header>
 
-  <main id="main">
-    <!-- HERO -->
-    <section class="hero fade-in" aria-labelledby="hero-title">
-      <div class="hero-inner">
-        <h1 id="hero-title">Machine learning × human genetics × disease</h1>
-        <p class="lead">
-          I’m <strong>Guillermo Comesaña</strong>, a PhD researcher in Data Science &amp; Biostatistics at Cardiff University.
-          I build tools for causal inference and predictive modelling in genetic epidemiology.
-        </p>
-        <div class="hero-actions">
-          <a class="btn primary" href="#projects">View Projects</a>
-          <a class="btn" href="mailto:gcc@bath.ac.uk">Email me</a>
+  <main>
+
+    <!-- HOME -->
+    <section class="home" id="home">
+      <div class="home-container container">
+        <div class="home-data">
+          <p class="eyebrow">Data Scientist and Bioinformatics Engineer</p>
+          <h1 class="home-title">Guillermo Comesaña Cimadevila</h1>
+          <p class="home-description">I use multi-omics and machine learning to find and prioritise drug targets for neurodegenerative and psychiatric disease, and I engineer the end-to-end data pipelines behind that work: built to scale, and designed so that non-technical teams in academia and industry can use them.</p>
+          <p class="home-affiliation">Doctoral researcher at the UK Dementia Research Institute, Cardiff University, and data scientist at MeOmics.</p>
+          <div class="home-buttons">
+            <a href="#projects" class="button">View my work</a>
+            <a href="#contact" class="button button-ghost">Get in touch</a>
+          </div>
+          <div class="home-social">
+            <a href="https://github.com/guillermocomesanacimadevila" target="_blank" rel="noopener" aria-label="GitHub"><i class="ri-github-fill"></i></a>
+            <a href="https://www.linkedin.com/in/guillermo-comesa%C3%B1a-cimadevila-0bb1ab166/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="ri-linkedin-box-fill"></i></a>
+            <a href="https://scholar.google.com/citations?user=MoGbTfEAAAAJ" target="_blank" rel="noopener" aria-label="Google Scholar"><i class="ri-graduation-cap-fill"></i></a>
+            <a href="mailto:comesanacimadevilag@cardiff.ac.uk" aria-label="Email"><i class="ri-mail-fill"></i></a>
+          </div>
+        </div>
+
+        <div class="home-image">
+          <svg class="home-blob" viewBox="0 0 200 187" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <mask id="blob-mask" mask-type="alpha">
+              <path fill="#000" d="M190.312 36.4879C206.582 62.1187 201.309 102.826 182.328 134.186C163.346 165.547 130.807 187.559 100.226 186.353C69.6454 185.297 41.0228 161.023 21.7403 129.362C2.45775 97.8511 -7.48481 59.1033 6.67581 34.5279C20.9871 10.1032 59.7028 -0.149132 97.9666 0.00163737C136.23 0.303176 174.193 10.857 190.312 36.4879Z"/>
+            </mask>
+            <g mask="url(#blob-mask)">
+              <path d="M190.312 36.4879C206.582 62.1187 201.309 102.826 182.328 134.186C163.346 165.547 130.807 187.559 100.226 186.353C69.6454 185.297 41.0228 161.023 21.7403 129.362C2.45775 97.8511 -7.48481 59.1033 6.67581 34.5279C20.9871 10.1032 59.7028 -0.149132 97.9666 0.00163737C136.23 0.303176 174.193 10.857 190.312 36.4879Z"/>
+              <image x="-4" y="-8" width="208" height="208" preserveAspectRatio="xMidYMid slice" href="assets/headshot.jpg"/>
+            </g>
+          </svg>
         </div>
       </div>
-      <div class="hero-art" aria-hidden="true">
-        <svg viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice">
-          <defs>
-            <linearGradient id="g1" x1="0" x2="1">
-              <stop offset="0" stop-color="var(--accent)" />
-              <stop offset="1" stop-color="var(--accent-2)" />
-            </linearGradient>
-          </defs>
-          <circle cx="120" cy="80" r="60" fill="url(#g1)" />
-          <circle cx="520" cy="320" r="90" fill="url(#g1)" opacity="0.6" />
-          <rect x="240" y="120" width="160" height="160" rx="24" fill="url(#g1)" opacity="0.35" />
-        </svg>
+
+      <div class="container">
+        <div class="now">
+          <h2 class="now-title">Currently</h2>
+          <ol class="now-list">
+            <li>
+              <span class="now-tag">Research</span>
+              <h3>Alzheimer's disease heterogeneity</h3>
+              <p>Applying machine learning to multimodal data from ADNI, combining proteomics, genomics and brain imaging.</p>
+            </li>
+            <li>
+              <span class="now-tag">Building</span>
+              <h3><a href="https://github.com/guillermocomesanacimadevila/sherlock" target="_blank" rel="noopener">nf-core/sherlock <i class="ri-arrow-right-up-line"></i></a></h3>
+              <p>A cross-trait drug target discovery pipeline with multi-omic QTL follow-up.</p>
+            </li>
+            <li>
+              <span class="now-tag">Maintaining</span>
+              <h3><a href="https://github.com/guillermocomesanacimadevila/drugMR" target="_blank" rel="noopener">drugMR <i class="ri-arrow-right-up-line"></i></a></h3>
+              <p>Our multi-omics Mendelian randomisation pipeline for drug target discovery.</p>
+            </li>
+          </ol>
+        </div>
       </div>
     </section>
 
     <!-- ABOUT -->
-    <section id="about" class="section about reveal" aria-labelledby="about-title">
-      <h2 id="about-title">About</h2>
-      <p>
-        I am a <strong>PhD student in Data Science and Biostatistics at Cardiff University</strong>, passionate about
-        the intersection of machine learning, human genetics, and disease. Here you’ll find my latest research projects
-        and how to contact me.
-      </p>
-      <div class="unis" aria-label="Universities">
-        <a href="https://www.cardiff.ac.uk/" target="_blank" rel="noopener" title="Cardiff University">
-          <img src="images/cardiff.png" alt="Cardiff University Logo" class="uni-logo" loading="lazy" decoding="async" />
-        </a>
-        <a href="https://www.bath.ac.uk/" target="_blank" rel="noopener" title="University of Bath">
-          <img src="images/bath.png" alt="University of Bath Logo" class="uni-logo" loading="lazy" decoding="async" />
-        </a>
-        <a href="https://www.surrey.ac.uk/" target="_blank" rel="noopener" title="University of Surrey">
-          <img src="images/surrey.png" alt="University of Surrey Logo" class="uni-logo" loading="lazy" decoding="async" />
-        </a>
+    <section class="section" id="about">
+      <div class="container split">
+        <header class="section-head">
+          <p class="eyebrow">About</p>
+          <h2 class="section-title">Shared biology, testable targets</h2>
+        </header>
+
+        <div class="about">
+          <div class="about-text">
+            <p>My PhD asks which genetic components psychiatric and neurodegenerative disorders share. I integrate genomics, transcriptomics and proteomics to find the proteins that sit on those shared pathways and to judge which of them could be safely targeted by a drug. In parallel, I apply machine learning to multimodal cohort data to separate Alzheimer's disease into its biological subtypes.</p>
+            <p>Most of what I do ends up as software. My pipelines are containerised, tested and documented, and they run the same way on a laptop, an HPC cluster or the cloud (AWS and GCP), so other groups can rerun them on their own data.</p>
+
+            <ul class="focus">
+              <li>Shared genetics of psychiatric and neurodegenerative disease</li>
+              <li>Multi-omics drug target discovery</li>
+              <li>Machine learning on multimodal data</li>
+              <li>Scalable, reproducible data pipelines</li>
+            </ul>
+          </div>
+
+          <div class="about-photos">
+            <figure class="photo photo-award">
+              <img src="assets/award.jpg" alt="Guillermo receiving the UK DRI Reproducibility Prize at Connectome 2026">
+              <figcaption>UK DRI Reproducibility Prize, Connectome 2026</figcaption>
+            </figure>
+            <figure class="photo photo-poster">
+              <img src="assets/poster.jpg" alt="Guillermo presenting a Mendelian randomisation study at the Nutrition Society Congress 2024">
+              <figcaption>Nutrition Society Congress, 2024</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section class="section section-alt" id="experience">
+      <div class="container">
+        <header class="section-head section-head-top">
+          <p class="eyebrow">Experience</p>
+          <h2 class="section-title">Where I work</h2>
+        </header>
+
+        <div class="timeline">
+          <article class="tl-item">
+            <div class="tl-logo"><img src="assets/meo.png" alt="MeOmics"></div>
+            <div class="tl-card">
+              <span class="tl-date">2026 to present</span>
+              <h3>Data Scientist / Engineer</h3>
+              <p class="tl-org">MeOmics Precision Medicine Ltd · Cardiff</p>
+              <ul class="points">
+                <li>Data engineering for the company's internal platform, serving both client projects and internal R&amp;D.</li>
+                <li>Machine learning that integrates phenomic and electrophysiological data from stem cell derived neurons to predict how drugs change neuronal signalling.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="tl-item">
+            <div class="tl-logo"><img src="assets/logos/ukdri_mark.svg" alt="UK Dementia Research Institute"></div>
+            <div class="tl-card">
+              <span class="tl-date">2025 to present</span>
+              <h3>Doctoral Researcher</h3>
+              <p class="tl-org">UK Dementia Research Institute at Cardiff University · Escott-Price Lab</p>
+              <ul class="points">
+                <li>Built and maintain drugMR, a multi-omics Mendelian randomisation pipeline for drug target discovery across brain, CSF and plasma proteomics.</li>
+                <li>Developing nf-core/sherlock, a cross-trait target discovery pipeline with multi-omic QTL follow-up.</li>
+                <li>Applying machine learning to multimodal ADNI data to untangle Alzheimer's disease heterogeneity.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="tl-item">
+            <div class="tl-logo"><img src="assets/surrey.png" alt="University of Surrey"></div>
+            <div class="tl-card">
+              <h3>Research Assistant</h3>
+              <p class="tl-org">University of Surrey</p>
+              <ul class="points">
+                <li>Genetic epidemiology and Mendelian randomisation research.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="tl-item">
+            <div class="tl-logo tl-icon"><i class="ri-line-chart-line"></i></div>
+            <div class="tl-card">
+              <h3>Performance Data Analyst</h3>
+              <p class="tl-org">Self-employed</p>
+              <ul class="points">
+                <li>Collected, analysed and reported performance data for clients.</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- EDUCATION -->
+    <section class="section" id="education">
+      <div class="container split">
+        <header class="section-head">
+          <p class="eyebrow">Education</p>
+          <h2 class="section-title">Where I studied</h2>
+        </header>
+
+        <div class="rows">
+          <article class="row">
+            <div class="row-logo"><img src="assets/cardiff.png" alt="Cardiff University"></div>
+            <div class="row-body">
+              <div class="row-head">
+                <h3>PhD in Data Science, Bioinformatics and Biostatistics</h3>
+                <span class="row-date">2025 to 2028</span>
+              </div>
+              <p class="row-org">Cardiff University · UK Dementia Research Institute</p>
+              <p class="row-thesis">Untangling neurodegenerative components of neuropsychiatric disorders through novel computational approaches</p>
+              <p class="row-note">Funded by the Hodge Foundation</p>
+            </div>
+          </article>
+
+          <article class="row">
+            <div class="row-logo"><img src="assets/bath.png" alt="University of Bath"></div>
+            <div class="row-body">
+              <div class="row-head"><h3>Bioinformatics</h3></div>
+              <p class="row-org">University of Bath</p>
+            </div>
+          </article>
+
+          <article class="row">
+            <div class="row-logo"><img src="assets/surrey.png" alt="University of Surrey"></div>
+            <div class="row-body">
+              <div class="row-head"><h3>Human Nutrition</h3></div>
+              <p class="row-org">University of Surrey</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- AWARDS -->
+    <section class="section section-alt" id="awards">
+      <div class="container split">
+        <header class="section-head">
+          <p class="eyebrow">Awards</p>
+          <h2 class="section-title">Prizes and recognition</h2>
+        </header>
+
+        <div class="awards">
+          <article class="award">
+            <img src="assets/logos/ukdri_mark.svg" alt="UK DRI">
+            <div>
+              <h3>Reproducibility Prize</h3>
+              <p>UK Dementia Research Institute, Connectome 2026, for drugMR</p>
+            </div>
+            <span class="award-year">2026</span>
+          </article>
+          <article class="award">
+            <img src="assets/bath.png" alt="University of Bath">
+            <div>
+              <h3>EIBF Entrepreneurship Competition</h3>
+              <p>Winner, University of Bath</p>
+            </div>
+            <span class="award-year">2025</span>
+          </article>
+          <article class="award">
+            <img src="assets/bath.png" alt="University of Bath">
+            <div>
+              <h3>Top of the cohort</h3>
+              <p>Highest overall grade, University of Bath</p>
+            </div>
+            <span class="award-year">2025</span>
+          </article>
+          <article class="award">
+            <img src="assets/surrey.png" alt="University of Surrey">
+            <div>
+              <h3>Best Project Award</h3>
+              <p>University of Surrey</p>
+            </div>
+            <span class="award-year">2024</span>
+          </article>
+        </div>
       </div>
     </section>
 
     <!-- PROJECTS -->
-    <section id="projects" class="section projects reveal" aria-labelledby="projects-title">
-      <h2 id="projects-title">Featured Projects</h2>
+    <section class="section" id="projects">
+      <div class="container split">
+        <header class="section-head">
+          <p class="eyebrow">Projects</p>
+          <h2 class="section-title">Open source pipelines</h2>
+        </header>
 
-      <div class="filters" role="group" aria-label="Filter projects">
-        <button class="chip is-active" data-filter="all">All</button>
-        <button class="chip" data-filter="ml">ML</button>
-        <button class="chip" data-filter="genetics">Genetics</button>
-        <button class="chip" data-filter="infra">Tooling</button>
-      </div>
+        <div>
+          <article class="featured">
+            <div class="featured-data">
+              <img src="assets/drugmr_logo.png" alt="drugMR" class="featured-logo">
+              <p>A Nextflow pipeline that takes GWAS and protein QTL summary statistics and returns a ranked list of candidate drug targets. Each target is tested with Mendelian randomisation and colocalisation, checked against gene expression in bulk tissue and single cells, screened for side effects across the phenome, and matched to existing drugs.</p>
+              <ul class="stack"><li>Nextflow</li><li>Python</li><li>R</li><li>Docker</li><li>PostgreSQL</li><li>Streamlit</li></ul>
+              <div class="featured-links">
+                <a href="https://github.com/guillermocomesanacimadevila/drugMR" target="_blank" rel="noopener" class="button button-small"><i class="ri-github-line"></i> Code</a>
+                <a href="https://guillermocomesanacimadevila.github.io/drugMR/" target="_blank" rel="noopener" class="button button-small button-ghost">Docs</a>
+                <a href="https://doi.org/10.64898/2026.10.01.756031" target="_blank" rel="noopener" class="button button-small button-ghost">Preprint</a>
+              </div>
+            </div>
+            <a class="featured-figure" href="assets/drugmr_metro.png" target="_blank" rel="noopener">
+              <img src="assets/drugmr_metro.png" alt="Map of the drugMR pipeline">
+            </a>
+          </article>
 
-      <div class="projects-list" id="projects-grid"></div>
-
-      <template id="project-card-template">
-        <article class="project-card" tabindex="0">
-          <div class="project-kicker"></div>
-          <h3 class="project-title"></h3>
-          <p class="project-desc"></p>
-          <div class="project-actions">
-            <a class="btn small" target="_blank" rel="noopener">Repo</a>
-            <a class="btn small outline" target="_blank" rel="noopener">Docs</a>
+          <div class="project-grid">
+            <a class="project" href="https://github.com/guillermocomesanacimadevila/sherlock" target="_blank" rel="noopener">
+              <span class="project-meta">Nextflow · nf-core</span>
+              <h3>nf-core/sherlock</h3>
+              <p>Cross-trait target discovery for two diseases, with multi-omic QTL follow-up at the shared loci.</p>
+              <span class="project-link">View code <i class="ri-arrow-right-up-line"></i></span>
+            </a>
+            <a class="project" href="https://github.com/guillermocomesanacimadevila/graft" target="_blank" rel="noopener">
+              <span class="project-meta">Nextflow · nf-core</span>
+              <h3>nf-core/graft</h3>
+              <p>Post-GWAS cross-trait analysis, from shared heritability down to fine-mapped variants and candidate drug targets.</p>
+              <span class="project-link">View code <i class="ri-arrow-right-up-line"></i></span>
+            </a>
+            <a class="project" href="https://github.com/guillermocomesanacimadevila/EDITS" target="_blank" rel="noopener">
+              <span class="project-meta">Python · PyTorch</span>
+              <h3>EDITS</h3>
+              <p>Self-supervised temporal representation learning that detects cell division and death in live-cell microscopy.</p>
+              <span class="project-link">View code <i class="ri-arrow-right-up-line"></i></span>
+            </a>
+            <a class="project" href="https://github.com/guillermocomesanacimadevila/Read2Pred" target="_blank" rel="noopener">
+              <span class="project-meta">Nextflow · scikit-learn</span>
+              <h3>Read2Pred</h3>
+              <p>From raw sequencing reads to machine learning predictions of antibiotic resistance in bacteria, across species.</p>
+              <span class="project-link">View code <i class="ri-arrow-right-up-line"></i></span>
+            </a>
+            <a class="project" href="https://github.com/guillermocomesanacimadevila/MR-CoPe" target="_blank" rel="noopener">
+              <span class="project-meta">Python · R</span>
+              <h3>MR-CoPe</h3>
+              <p>Two-sample Mendelian randomisation from GWAS summary statistics, run with a single command.</p>
+              <span class="project-link">View code <i class="ri-arrow-right-up-line"></i></span>
+            </a>
+            <a class="project project-more" href="https://github.com/guillermocomesanacimadevila?tab=repositories" target="_blank" rel="noopener">
+              <span class="project-meta">GitHub</span>
+              <h3>More repositories</h3>
+              <p>Pathway enrichment, target tractability, colocalisation tooling and earlier machine learning projects.</p>
+              <span class="project-link">All repositories <i class="ri-arrow-right-up-line"></i></span>
+            </a>
           </div>
-        </article>
-      </template>
+        </div>
+      </div>
+    </section>
+
+    <!-- TOOLS -->
+    <section class="section section-alt" id="tools">
+      <div class="container split">
+        <header class="section-head">
+          <p class="eyebrow">Tools</p>
+          <h2 class="section-title">What I work with</h2>
+        </header>
+
+        <div>
+          <h3 class="group-title">Languages and infrastructure</h3>
+          <ul class="tools">
+            <li><img src="assets/tools/python.svg" alt="">Python</li>
+            <li><img src="assets/tools/r.svg" alt="">R</li>
+            <li><img src="assets/tools/gnubash.svg" alt="" class="mono">Bash</li>
+            <li><i class="ri-database-2-line"></i>SQL</li>
+            <li><img src="assets/tools/postgresql.svg" alt="">PostgreSQL</li>
+            <li><img src="assets/tools/nextflow.svg" alt="">Nextflow</li>
+            <li><img src="assets/tools/docker.svg" alt="">Docker</li>
+            <li><i class="ri-box-3-line"></i>Singularity</li>
+            <li><img src="assets/tools/googlecloud.svg" alt="">Google Cloud</li>
+            <li><img src="assets/tools/linux.svg" alt="" class="mono">Linux</li>
+            <li><img src="assets/tools/git.svg" alt="">Git</li>
+            <li><img src="assets/tools/githubactions.svg" alt="">GitHub Actions</li>
+          </ul>
+
+          <h3 class="group-title">Machine learning and data</h3>
+          <ul class="tools">
+            <li><img src="assets/tools/pytorch.svg" alt="">PyTorch</li>
+            <li><img src="assets/tools/scikitlearn.svg" alt="">scikit-learn</li>
+            <li><img src="assets/tools/polars.svg" alt="" class="mono">Polars</li>
+            <li><img src="assets/tools/pandas.svg" alt="" class="mono">pandas</li>
+            <li><img src="assets/tools/numpy.svg" alt="">NumPy</li>
+            <li><img src="assets/tools/jupyter.svg" alt="">Jupyter</li>
+            <li><img src="assets/tools/streamlit.svg" alt="">Streamlit</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- PUBLICATIONS -->
+    <section class="section" id="publications">
+      <div class="container split">
+        <header class="section-head">
+          <p class="eyebrow">Publications</p>
+          <h2 class="section-title">Papers and talks</h2>
+        </header>
+
+        <div>
+          <h3 class="group-title">First-author papers</h3>
+          <ol class="entries">
+            <li class="entry">
+              <span class="entry-year">2026</span>
+              <div>
+                <h4><a href="https://doi.org/10.64898/2026.10.01.756031" target="_blank" rel="noopener">drugMR: a multi-omics pipeline for genetically anchored drug-target discovery</a></h4>
+                <p class="entry-authors"><strong>Comesaña Cimadevila G</strong>, Dib M-J, Bracher-Smith M, Ducotterd F, Salih DA, Bray NJ, Simmonds E, Escott-Price V</p>
+                <p class="entry-venue">bioRxiv</p>
+              </div>
+            </li>
+            <li class="entry">
+              <span class="entry-year">2025</span>
+              <div>
+                <h4><a href="https://doi.org/10.48550/arXiv.2509.25216" target="_blank" rel="noopener">Evaluating double descent in machine learning: insights from tree-based models applied to a genomic prediction task</a></h4>
+                <p class="entry-authors"><strong>Comesaña Cimadevila G</strong></p>
+                <p class="entry-venue">arXiv</p>
+              </div>
+            </li>
+            <li class="entry">
+              <span class="entry-year">2024</span>
+              <div>
+                <h4><a href="https://doi.org/10.1101/2024.10.28.24316258" target="_blank" rel="noopener">Investigating the causal link between serum iron status and pernicious anaemia risk: a Mendelian randomisation study</a></h4>
+                <p class="entry-authors"><strong>Comesaña Cimadevila G</strong>, Thain A, Dib M-J, Ahmadi KR</p>
+                <p class="entry-venue">medRxiv</p>
+              </div>
+            </li>
+          </ol>
+
+          <h3 class="group-title">Talks</h3>
+          <ol class="entries">
+            <li class="entry">
+              <span class="entry-year">2027</span>
+              <div>
+                <h4>drugMR seminar <span class="badge">Upcoming</span></h4>
+                <p class="entry-venue">Alzheimer's Research UK Drug Discovery Institute, UCL, London · January 2027</p>
+              </div>
+            </li>
+            <li class="entry">
+              <span class="entry-year">2026</span>
+              <div>
+                <h4>drugMR: drug target discovery from human genetics in one command</h4>
+                <p class="entry-venue">UK DRI Connectome 2026, Liverpool</p>
+              </div>
+            </li>
+            <li class="entry">
+              <span class="entry-year">2024</span>
+              <div>
+                <h4>Exploring the causal link between iron levels and pernicious anaemia</h4>
+                <p class="entry-venue">Nutrition Society Congress 2024</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- COLLABORATORS -->
+    <section class="section section-alt" id="collaborators">
+      <div class="container split">
+        <header class="section-head">
+          <p class="eyebrow">Collaborations</p>
+          <h2 class="section-title">Who I work with</h2>
+        </header>
+
+        <div class="logo-wall">
+          <img src="assets/logos/upenn.svg" alt="University of Pennsylvania">
+          <img src="assets/logos/imperial.png" alt="Imperial College London" class="slim">
+          <img src="assets/logos/edinburgh.svg" alt="University of Edinburgh">
+          <img src="assets/logos/ucl.svg" alt="UCL" class="slim">
+          <img src="assets/logos/cambridge.svg" alt="University of Cambridge">
+          <img src="assets/logos/addi.png" alt="Alzheimer's Research UK Drug Discovery Institute">
+          <img src="assets/logos/imi.jpg" alt="Institute for Mathematical Innovation, University of Bath" class="square">
+          <img src="assets/logos/aquilagen.png" alt="AquilaGen" class="slim">
+          <img src="assets/logos/nascent.png" alt="Nascent Studio" class="slim">
+        </div>
+      </div>
     </section>
 
     <!-- CONTACT -->
-    <section id="contact" class="section contact reveal" aria-labelledby="contact-title">
-      <h2 id="contact-title">Contact</h2>
-      <p>Best way to reach me: <a href="mailto:gcc@bath.ac.uk">gcc@bath.ac.uk</a></p>
+    <section class="section" id="contact">
+      <div class="container split">
+        <header class="section-head">
+          <p class="eyebrow">Contact</p>
+          <h2 class="section-title">Get in touch</h2>
+        </header>
+
+        <div>
+          <p class="contact-intro">I am open to collaborations, consulting and new projects in drug discovery, multi-omics and data engineering.</p>
+          <ul class="contact-list">
+            <li><a href="mailto:comesanacimadevilag@cardiff.ac.uk"><i class="ri-mail-line"></i><span class="contact-label">Email</span><span class="contact-value">comesanacimadevilag@cardiff.ac.uk</span></a></li>
+            <li><a href="https://www.linkedin.com/in/guillermo-comesa%C3%B1a-cimadevila-0bb1ab166/" target="_blank" rel="noopener"><i class="ri-linkedin-box-line"></i><span class="contact-label">LinkedIn</span><span class="contact-value">Guillermo Comesaña Cimadevila</span></a></li>
+            <li><a href="https://github.com/guillermocomesanacimadevila" target="_blank" rel="noopener"><i class="ri-github-line"></i><span class="contact-label">GitHub</span><span class="contact-value">guillermocomesanacimadevila</span></a></li>
+            <li><a href="https://scholar.google.com/citations?user=MoGbTfEAAAAJ" target="_blank" rel="noopener"><i class="ri-graduation-cap-line"></i><span class="contact-label">Google Scholar</span><span class="contact-value">Publications and citations</span></a></li>
+          </ul>
+        </div>
+      </div>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <p>© <span id="year"></span> Guillermo Comesaña. All rights reserved.</p>
-    <nav aria-label="Footer">
-      <a href="#about">About</a>
-      <a href="#projects">Projects</a>
-      <a href="#contact">Contact</a>
-    </nav>
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-container container">
+      <p>© <span id="year">2026</span> Guillermo Comesaña Cimadevila · Cardiff, UK</p>
+      <div class="footer-socials">
+        <a href="https://github.com/guillermocomesanacimadevila" target="_blank" rel="noopener" aria-label="GitHub"><i class="ri-github-fill"></i></a>
+        <a href="https://www.linkedin.com/in/guillermo-comesa%C3%B1a-cimadevila-0bb1ab166/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="ri-linkedin-box-fill"></i></a>
+        <a href="https://scholar.google.com/citations?user=MoGbTfEAAAAJ" target="_blank" rel="noopener" aria-label="Google Scholar"><i class="ri-graduation-cap-fill"></i></a>
+      </div>
+    </div>
   </footer>
 
-  <script src="script.js" type="module"></script>
+  <a href="#home" class="scrollup" id="scroll-up" aria-label="Back to top"><i class="ri-arrow-up-line"></i></a>
+
+  <script src="script.js"></script>
 </body>
 </html>
